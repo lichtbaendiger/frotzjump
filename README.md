@@ -1,7 +1,7 @@
 # Frotz Jump 🏝️
 
 Ein kleines Pixel-Jump'n'Run im Stil der klassischen 8-Bit-Plattformer, gemacht fürs Handy im Hochformat.
-Frotz (lange rote Haare, Bart, Sonnenbrille, gelbes Shirt, Jeansshorts, barfuß) springt durch Cala Ratjada auf Mallorca.
+Frotz (rote Haare mit Pferdeschwanz, Bart, Sonnenbrille, gelbes Shirt, Jeansshorts, barfuß) springt durch Cala Ratjada auf Mallorca.
 
 ## Spielen
 

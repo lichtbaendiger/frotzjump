@@ -869,7 +869,8 @@
     if (!p.visible) return;
     if (p.inv > 0 && Math.floor(p.inv / 4) % 2) return;
     const img = playerFrame(p);
-    ctx.drawImage(img, Math.round(p.x - 4 - cx), Math.round(p.y + p.h - img.height + 1 - cy));
+    const ox = p.face < 0 && G.state !== 'dying' ? -4 : -4 - PONY_PAD;
+    ctx.drawImage(img, Math.round(p.x + ox - cx), Math.round(p.y + p.h - img.height + 1 - cy));
   }
 
   function drawParticles(cx, cy) {

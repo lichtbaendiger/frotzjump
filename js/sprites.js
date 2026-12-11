@@ -70,7 +70,7 @@ const OUTLINE = '#1c0f1a';
 // ---------------------------------------------------------------- Spielfigur "Frotz"
 // Lange rotbraune Haare, Vollbart, Sonnenbrille, senfgelbes Shirt, Jeansshorts, barfuß, Uhr.
 const PLAYER_PAL = {
-  H: '#c9461a', h: '#f27d3a', G: '#862a0c', S: '#f2b68b', s: '#cf8d63', K: '#141414', k: '#6f86a6',
+  H: '#c9461a', h: '#f27d3a', G: '#862a0c', B: '#f3e6c4', S: '#f2b68b', s: '#cf8d63', K: '#141414', k: '#6f86a6',
   R: '#a9471e', r: '#6e2a10', Y: '#e8a51e', y: '#b37a10', J: '#5f89b8', j: '#3c6192',
   w: '#dfe7f0', W: '#3a3a3a'
 };
@@ -79,30 +79,33 @@ const P_HEAD = [
   '....HHHHHH......',
   '...HhhhhhhHH....',
   '..HHhHHHHHhHH...',
-  '.GHHHSSSSSSHHH..',
-  '.HHHSKKKSKKKSHH.',
-  '.HHHSKkKSKkKSHH.',
-  'GHHHSSSSSSsSSHH.',
-  'GHhHRSrrrrrSRHH.',
-  'GHHHRRRRrRRRRHH.',
-  'GHhH.RRRRRRR.HH.',
-  'GHHH..RRRRR..HG.'
+  '..HHHSSSSSSHH...',
+  '..HHSKKKSKKKS...',
+  '..HHSKkKSKkKS...',
+  '..HhSSSSSSsSS...',
+  '..HHRSrrrrrSR...',
+  '..GHRRRRrRRRR...',
+  '...G.RRRRRRR....',
+  '......RRRRR.....'
 ];
 
-// Lange Haare fallen über Schultern und Rücken (wird über alle Körper-Frames gelegt).
-const HAIR_DOWN = {
-  11: { 0: 'G', 1: 'H', 2: 'h', 3: 'H', 12: 'H', 13: 'H', 14: 'G' },
-  12: { 0: 'G', 1: 'H', 2: 'H', 3: 'h', 12: 'h', 13: 'H', 14: 'G' },
-  13: { 0: 'G', 1: 'H', 2: 'h', 3: 'H', 13: 'H', 14: 'G' },
-  14: { 1: 'G', 2: 'H', 3: 'H', 13: 'G' },
-  15: { 1: 'G', 2: 'H', 3: 'G' },
-  16: { 2: 'G' }
+// Tiefer Pferdeschwanz: im Nacken mit cremefarbenem Haargummi gebunden.
+// Die Frames werden dafür links um 2 Spalten verbreitert (Platz für den Zopf).
+const PONY_HANG = {
+  7: { 4: 'B' }, 8: { 3: 'B', 4: 'B' },
+  9: { 2: 'H', 3: 'h', 4: 'H' }, 10: { 1: 'G', 2: 'H', 3: 'h' }, 11: { 1: 'G', 2: 'H', 3: 'H' },
+  12: { 1: 'G', 2: 'h', 3: 'H' }, 13: { 1: 'G', 2: 'H', 3: 'G' }, 14: { 1: 'G', 2: 'H' }, 15: { 2: 'G' }
 };
-function withLongHair(rows, map = HAIR_DOWN) {
+const PONY_FLY = { // weht beim Laufen und Springen nach hinten
+  7: { 4: 'B' }, 8: { 3: 'B', 4: 'B' }, 9: { 0: 'h', 1: 'H', 2: 'H', 3: 'h' },
+  10: { 0: 'G', 1: 'H', 2: 'H', 3: 'G' }, 11: { 0: 'G', 1: 'h', 2: 'G' }, 12: { 0: 'G' }
+};
+const PONY_PAD = 2;
+function withPonytail(rows, map) {
   return rows.map((row, y) => {
-    const m = map[y]; if (!m) return row;
-    const a = row.split('');
-    for (const x in m) { if (a[x] !== 'S' && a[x] !== 'W' && a[x] !== 'K') a[x] = m[x]; }
+    const a = ('.'.repeat(PONY_PAD) + row).split('');
+    const m = map[y];
+    if (m) for (const x in m) if ('.YyHhG'.includes(a[x])) a[x] = m[x];
     return a.join('');
   });
 }
@@ -175,14 +178,14 @@ const P_JUMP = [
   '....HHHHHH......',
   '...HhhhhhhHH....',
   '..HHhHHHHHhHH...',
-  '.GHHHSSSSSSHH...',
-  '.HHHSKKKSKKKSH..',
-  'GHHHSKkKSKkKSHSS',
-  'GHHHSSSSSSsSSHSS',
-  'GHhHRSrrrrrSRHWS',
-  'GHHHRRRRrRRRRHYY',
-  'GHhH.RRRRRRR.YYY',
-  'GHHH..RRRRR.YYY.',
+  '..HHHSSSSSSHH...',
+  '..HHSKKKSKKKS...',
+  '..HHSKkKSKkKS.SS',
+  '..HhSSSSSSsSS.SS',
+  '..HHRSrrrrrSR.WS',
+  '..GHRRRRrRRRR.YY',
+  '...G.RRRRRRR.YYY',
+  '......RRRRR.YYY.',
   '..HYYYYYRYYYYY..',
   '.YYYYYYYYYYYYY..',
   'SYyYYYYYYYYYY...',
@@ -206,10 +209,10 @@ const P_DEAD = [
   '..YHHSKKKSKKKSHY',
   '..YHHSKkKSKkKSHY',
   '..YHHSSSSSSSSSHY',
-  '..YHHRSSrrrSSRHY',
-  '..YHHRRRrrrRRRHY',
-  '..YYHHRRRRRRRHYY',
-  '...YHH.RRRRR.HY.',
+  '..Y.HRSSrrrSSRHY',
+  '..Y.HRRRrrrRRRHY',
+  '..YY.HRRRRRRRHYY',
+  '...Y...RRRRR..Y.',
   '...YYYYYYRYYYYY.',
   '...YYYYYYYYYYYY.',
   '...YYYYYYYYYYYY.',
@@ -405,10 +408,10 @@ function makeCoinFrames() {
 function buildSprites() {
   const S = {};
   S.player = {
-    idle: pair(withLongHair(P_IDLE), PLAYER_PAL, OUTLINE),
-    run: [P_RUN0, P_RUN1, P_RUN2, P_RUN1].map((f) => pair(withLongHair(f), PLAYER_PAL, OUTLINE)),
-    jump: pair(withLongHair(P_JUMP, { 11: { 0: 'G', 1: 'H', 2: 'h' }, 12: { 0: 'G', 1: 'H', 2: 'H' }, 13: { 1: 'G' } }), PLAYER_PAL, OUTLINE),
-    dead: pair(withLongHair(P_DEAD, { 11: { 3: 'H', 4: 'H', 14: 'H', 15: 'G' }, 12: { 3: 'G', 4: 'H', 14: 'H', 15: 'G' }, 13: { 3: 'G', 4: 'H', 14: 'G' }, 14: { 4: 'G' } }), PLAYER_PAL, OUTLINE)
+    idle: pair(withPonytail(P_IDLE, PONY_HANG), PLAYER_PAL, OUTLINE),
+    run: [P_RUN0, P_RUN1, P_RUN2, P_RUN1].map((f) => pair(withPonytail(f, PONY_FLY), PLAYER_PAL, OUTLINE)),
+    jump: pair(withPonytail(P_JUMP, PONY_FLY), PLAYER_PAL, OUTLINE),
+    dead: pair(withPonytail(P_DEAD, {}), PLAYER_PAL, OUTLINE)
   };
   S.crab = [pair(CRAB_A, CRAB_PAL, OUTLINE), pair(CRAB_B, CRAB_PAL, OUTLINE)];
   S.crabFlat = pair(CRAB_FLAT, Object.assign({ x: '#111111' }, CRAB_PAL), OUTLINE);
@@ -424,7 +427,7 @@ function buildSprites() {
     '.kkk.', 'kYYwk', 'kYYYk', 'kYyYk', 'kYYYk', '.kkk.'
   ], { k: '#7a4a08', Y: '#f7c836', y: '#c48a1a', w: '#fff0a0' });
   S.life = spriteFromRows([
-    '.HHHH.', 'HKKKKH', 'HSSSSH', 'HRRRRH', 'HRRRRH', 'G.YY.G'
+    '.HHHH.', 'HKKKKH', 'HSSSSH', 'BRRRRH', 'GRRRR.', '..YY..'
   ], PLAYER_PAL, OUTLINE);
   return S;
 }
