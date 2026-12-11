@@ -44,3 +44,43 @@ function drawText(g, str, x, y, color = '#fff', s = 1, shadow = '#000') {
 function drawTextC(g, str, cx, y, color, s = 1, shadow = '#000') {
   drawText(g, str, cx - textWidth(String(str), s) / 2, y, color, s, shadow);
 }
+
+// Größere 5x7-Schrift für den Titel-Schriftzug.
+const FONT_BIG = {
+  F: ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
+  R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
+  O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
+  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
+  Z: ['11111', '00001', '00010', '00100', '01000', '10000', '11111'],
+  J: ['00111', '00010', '00010', '00010', '00010', '10010', '01100'],
+  U: ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
+  M: ['10001', '11011', '10101', '10101', '10001', '10001', '10001'],
+  P: ['11110', '10001', '10001', '11110', '10000', '10000', '10000']
+};
+
+function bigTextWidth(str, s = 1) { return str.length ? (str.length * 6 - 1) * s : 0; }
+
+function drawBigText(g, str, x, y, color, s = 1, shadow = '#000') {
+  x = Math.round(x); y = Math.round(y);
+  const pass = (ox, oy, col) => {
+    g.fillStyle = col;
+    let cx = x + ox;
+    for (const ch of str) {
+      const gl = FONT_BIG[ch];
+      if (gl) for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) {
+        if (gl[r][c] === '1') g.fillRect(cx + c * s, y + oy + r * s, s, s);
+      }
+      cx += 6 * s;
+    }
+  };
+  if (shadow) {
+    // Kontur ringsum plus etwas Tiefe nach unten
+    const o = Math.max(1, Math.round(s / 3));
+    for (let dy = -o; dy <= o * 2; dy++) for (let dx = -o; dx <= o; dx++) if (dx || dy) pass(dx, dy, shadow);
+  }
+  pass(0, 0, color);
+}
+
+function drawBigTextC(g, str, cx, y, color, s = 1, shadow = '#000') {
+  drawBigText(g, str, cx - bigTextWidth(str, s) / 2, y, color, s, shadow);
+}

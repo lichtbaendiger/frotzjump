@@ -926,8 +926,8 @@
     const t = G.frame;
     const ty = Math.round(VH * 0.12);
     const bob = Math.round(Math.sin(t * 0.05) * 2);
-    drawTextC(ctx, 'FROTZ', VW / 2, ty + bob, '#ffd23a', 5, '#7a2a10');
-    drawTextC(ctx, 'JUMP', VW / 2, ty + 32 + bob, '#ff7a3a', 5, '#5a1a08');
+    drawBigTextC(ctx, 'FROTZ', VW / 2, ty + bob, '#ffd23a', 3, '#7a2a10');
+    drawBigTextC(ctx, 'JUMP', VW / 2, ty + 28 + bob, '#ff7a3a', 3, '#5a1a08');
     drawTextC(ctx, 'EIN MALLORCA-ABENTEUER', VW / 2, ty + 62, '#ffffff', 1, '#1a1030');
     // Held in Pose wie am Strand
     const img = SPR.player.idle.r;

@@ -1,5 +1,5 @@
 // Einfacher Offline-Cache, damit das Spiel nach dem ersten Laden auch ohne Netz läuft.
-const CACHE = 'frotzjump-v1';
+const CACHE = 'frotzjump-v2';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'js/font.js', 'js/sprites.js', 'js/audio.js', 'js/levels.js', 'js/game.js',
