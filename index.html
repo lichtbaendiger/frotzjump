@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1030">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Frotz Jump">
+  <meta name="description" content="Frotz Jump – ein Pixel-Jump'n'Run auf Mallorca, gemacht fürs Handy im Hochformat.">
+  <title>Frotz Jump</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    :root {
+      --bg: #1b1030;
+      --pad: #2a1d48;
+      --btn: #43356b;
+      --btn-hi: #5e4c92;
+      --btn-on: #ffd23a;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; height: 100%; overflow: hidden;
+      background: #0d0818;
+      touch-action: none; overscroll-behavior: none;
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    #app {
+      position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: min(100vw, 62vh);
+      display: flex; flex-direction: column;
+      background: var(--bg);
+      box-shadow: 0 0 40px rgba(0,0,0,.6);
+    }
+    #screen {
+      flex: 1 1 auto; min-height: 0; position: relative;
+      display: flex; align-items: flex-end; justify-content: center;
+      background: #000; overflow: hidden;
+      padding-top: env(safe-area-inset-top);
+    }
+    #game { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+    #controls {
+      flex: 0 0 auto;
+      height: calc(clamp(150px, 26vh, 230px) + env(safe-area-inset-bottom));
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(180deg, #34265a 0%, var(--pad) 18%, #20163a 100%);
+      border-top: 3px solid #4d3c80;
+      touch-action: none;
+    }
+    #dpad { flex: 0 0 46%; height: 72%; display: flex; gap: 8px; }
+    .dbtn, #btn-jump {
+      display: flex; align-items: center; justify-content: center;
+      color: #d8cffc; font-weight: 800;
+      background: linear-gradient(180deg, var(--btn-hi), var(--btn));
+      box-shadow: 0 5px 0 #17102c, inset 0 2px 0 rgba(255,255,255,.15);
+      transition: transform .04s, box-shadow .04s;
+    }
+    .dbtn { flex: 1; border-radius: 18px; font-size: 30px; }
+    #btn-jump {
+      width: min(30vw, 18vh, 120px); height: min(30vw, 18vh, 120px);
+      border-radius: 50%; font-size: 34px; color: #fff;
+      background: radial-gradient(circle at 35% 30%, #ff7a7f, #e0343c 60%, #a81c24);
+      box-shadow: 0 6px 0 #5a0c12, inset 0 3px 0 rgba(255,255,255,.25);
+    }
+    .dbtn.on { transform: translateY(4px); box-shadow: 0 1px 0 #17102c; color: var(--btn-on); }
+    #btn-jump.on { transform: translateY(5px); box-shadow: 0 1px 0 #5a0c12; }
+    #jumpwrap { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    #jumpwrap span, #dpadwrap span { font-size: 10px; letter-spacing: 2px; color: #8f80c4; font-weight: 700; }
+    #mid { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    #mid button {
+      width: 40px; height: 22px; border-radius: 11px; border: 0;
+      background: #120a24; color: #a99be0; font-size: 11px; font-weight: 800; letter-spacing: 1px;
+      box-shadow: inset 0 2px 3px rgba(0,0,0,.6); padding: 0; cursor: pointer;
+    }
+    #mid button.on { color: var(--btn-on); }
+    #mid button.off { color: #5a4c88; text-decoration: line-through; }
+    #mid label { font-size: 8px; color: #6c5ea0; letter-spacing: 1px; text-align: center; margin-top: -8px; }
+    #rotate {
+      display: none; position: fixed; inset: 0; z-index: 10;
+      background: #0d0818; color: #fff; font-size: 18px; font-weight: 700;
+      align-items: center; justify-content: center; text-align: center; padding: 20px;
+    }
+    @media (orientation: landscape) and (pointer: coarse) and (max-height: 500px) {
+      #rotate { display: flex; }
+    }
+    @media (pointer: fine) {
+      .dbtn, #btn-jump { cursor: pointer; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="screen"><canvas id="game" width="192" height="320"></canvas></div>
+    <div id="controls">
+      <div id="dpad">
+        <div class="dbtn" id="btn-left">&#9664;</div>
+        <div class="dbtn" id="btn-right">&#9654;</div>
+      </div>
+      <div id="mid">
+        <button id="btn-pause" aria-label="Pause">II</button>
+        <label>PAUSE</label>
+        <button id="btn-sound" aria-label="Ton an/aus">&#9835;</button>
+        <label>TON</label>
+      </div>
+      <div id="jumpwrap">
+        <div id="btn-jump">A</div>
+        <span>SPRINGEN</span>
+      </div>
+    </div>
+  </div>
+  <div id="rotate">Bitte das Handy hochkant halten 📱</div>
+
+  <script src="js/font.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

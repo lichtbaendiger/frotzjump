@@ -1,0 +1,16 @@
+{
+  "name": "Frotz Jump",
+  "short_name": "Frotz Jump",
+  "description": "Pixel-Jump'n'Run auf Mallorca – fürs Handy im Hochformat.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0d0818",
+  "theme_color": "#1b1030",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
