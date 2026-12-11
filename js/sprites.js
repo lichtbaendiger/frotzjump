@@ -70,8 +70,8 @@ const OUTLINE = '#1c0f1a';
 // ---------------------------------------------------------------- Spielfigur "Frotz"
 // Lange rotbraune Haare, Vollbart, Sonnenbrille, senfgelbes Shirt, Jeansshorts, barfuß, Uhr.
 const PLAYER_PAL = {
-  H: '#8c3f1b', h: '#c46a32', S: '#f2b68b', s: '#cf8d63', K: '#141414', k: '#6f86a6',
-  R: '#a8532a', r: '#6e3018', Y: '#e8a51e', y: '#b37a10', J: '#5f89b8', j: '#3c6192',
+  H: '#c9461a', h: '#f27d3a', G: '#862a0c', S: '#f2b68b', s: '#cf8d63', K: '#141414', k: '#6f86a6',
+  R: '#a9471e', r: '#6e2a10', Y: '#e8a51e', y: '#b37a10', J: '#5f89b8', j: '#3c6192',
   w: '#dfe7f0', W: '#3a3a3a'
 };
 
@@ -79,15 +79,33 @@ const P_HEAD = [
   '....HHHHHH......',
   '...HhhhhhhHH....',
   '..HHhHHHHHhHH...',
-  '..HHHSSSSSSHH...',
-  '.HHHSKKKSKKKSH..',
-  '.HHHSKkKSKkKSH..',
-  '.HHHSSSSSSsSSH..',
-  '.HHHRSrrrrrSRH..',
-  '.HHHRRRRrRRRRH..',
-  '.HHH.RRRRRRR.H..',
-  '..HH..RRRRR..H..'
+  '.GHHHSSSSSSHHH..',
+  '.HHHSKKKSKKKSHH.',
+  '.HHHSKkKSKkKSHH.',
+  'GHHHSSSSSSsSSHH.',
+  'GHhHRSrrrrrSRHH.',
+  'GHHHRRRRrRRRRHH.',
+  'GHhH.RRRRRRR.HH.',
+  'GHHH..RRRRR..HG.'
 ];
+
+// Lange Haare fallen über Schultern und Rücken (wird über alle Körper-Frames gelegt).
+const HAIR_DOWN = {
+  11: { 0: 'G', 1: 'H', 2: 'h', 3: 'H', 12: 'H', 13: 'H', 14: 'G' },
+  12: { 0: 'G', 1: 'H', 2: 'H', 3: 'h', 12: 'h', 13: 'H', 14: 'G' },
+  13: { 0: 'G', 1: 'H', 2: 'h', 3: 'H', 13: 'H', 14: 'G' },
+  14: { 1: 'G', 2: 'H', 3: 'H', 13: 'G' },
+  15: { 1: 'G', 2: 'H', 3: 'G' },
+  16: { 2: 'G' }
+};
+function withLongHair(rows, map = HAIR_DOWN) {
+  return rows.map((row, y) => {
+    const m = map[y]; if (!m) return row;
+    const a = row.split('');
+    for (const x in m) { if (a[x] !== 'S' && a[x] !== 'W' && a[x] !== 'K') a[x] = m[x]; }
+    return a.join('');
+  });
+}
 
 const P_IDLE = P_HEAD.concat([
   '..HYYYYYRYYYYH..',
@@ -157,14 +175,14 @@ const P_JUMP = [
   '....HHHHHH......',
   '...HhhhhhhHH....',
   '..HHhHHHHHhHH...',
-  '..HHHSSSSSSHH...',
+  '.GHHHSSSSSSHH...',
   '.HHHSKKKSKKKSH..',
-  '.HHHSKkKSKkKSHSS',
-  '.HHHSSSSSSsSSHSS',
-  '.HHHRSrrrrrSRHWS',
-  '.HHHRRRRrRRRRHYY',
-  '.HHH.RRRRRRR.YYY',
-  '..HH..RRRRR.YYY.',
+  'GHHHSKkKSKkKSHSS',
+  'GHHHSSSSSSsSSHSS',
+  'GHhHRSrrrrrSRHWS',
+  'GHHHRRRRrRRRRHYY',
+  'GHhH.RRRRRRR.YYY',
+  'GHHH..RRRRR.YYY.',
   '..HYYYYYRYYYYY..',
   '.YYYYYYYYYYYYY..',
   'SYyYYYYYYYYYY...',
@@ -387,10 +405,10 @@ function makeCoinFrames() {
 function buildSprites() {
   const S = {};
   S.player = {
-    idle: pair(P_IDLE, PLAYER_PAL, OUTLINE),
-    run: [pair(P_RUN0, PLAYER_PAL, OUTLINE), pair(P_RUN1, PLAYER_PAL, OUTLINE), pair(P_RUN2, PLAYER_PAL, OUTLINE), pair(P_RUN1, PLAYER_PAL, OUTLINE)],
-    jump: pair(P_JUMP, PLAYER_PAL, OUTLINE),
-    dead: pair(P_DEAD, PLAYER_PAL, OUTLINE)
+    idle: pair(withLongHair(P_IDLE), PLAYER_PAL, OUTLINE),
+    run: [P_RUN0, P_RUN1, P_RUN2, P_RUN1].map((f) => pair(withLongHair(f), PLAYER_PAL, OUTLINE)),
+    jump: pair(withLongHair(P_JUMP, { 11: { 0: 'G', 1: 'H', 2: 'h' }, 12: { 0: 'G', 1: 'H', 2: 'H' }, 13: { 1: 'G' } }), PLAYER_PAL, OUTLINE),
+    dead: pair(withLongHair(P_DEAD, { 11: { 3: 'H', 4: 'H', 14: 'H', 15: 'G' }, 12: { 3: 'G', 4: 'H', 14: 'H', 15: 'G' }, 13: { 3: 'G', 4: 'H', 14: 'G' }, 14: { 4: 'G' } }), PLAYER_PAL, OUTLINE)
   };
   S.crab = [pair(CRAB_A, CRAB_PAL, OUTLINE), pair(CRAB_B, CRAB_PAL, OUTLINE)];
   S.crabFlat = pair(CRAB_FLAT, Object.assign({ x: '#111111' }, CRAB_PAL), OUTLINE);
@@ -406,7 +424,7 @@ function buildSprites() {
     '.kkk.', 'kYYwk', 'kYYYk', 'kYyYk', 'kYYYk', '.kkk.'
   ], { k: '#7a4a08', Y: '#f7c836', y: '#c48a1a', w: '#fff0a0' });
   S.life = spriteFromRows([
-    '.HHHH.', 'HKKKKH', 'HSSSSH', 'HRRRRH', '.RRRR.', '..YY..'
+    '.HHHH.', 'HKKKKH', 'HSSSSH', 'HRRRRH', 'HRRRRH', 'G.YY.G'
   ], PLAYER_PAL, OUTLINE);
   return S;
 }
@@ -585,9 +603,24 @@ function makeBackground(theme) {
       for (let i = 0; i < 40; i++) g.fillRect((R() * W) | 0, (10 + R() * (h - 10)) | 0, 5 + ((R() * 8) | 0), 1);
     });
     layer(80, 0.55, 0, (g, h) => { // Palmen
+      // Pinienwald hinter der Bucht von Cala Agulla
+      const pine = (x, th, col) => {
+        g.fillStyle = '#6a4a32';
+        g.fillRect(x, h - th, 2, th);
+        g.fillRect(x + 1, h - th + 2, 6, 1);
+        g.fillStyle = col;
+        for (const [ox, oy, rw, rh] of [[-6, 0, 11, 4], [4, -2, 9, 4], [-1, -5, 10, 4]]) {
+          g.beginPath(); g.ellipse(x + ox, h - th + oy, rw, rh, 0, 0, Math.PI * 2); g.fill();
+        }
+        g.fillStyle = 'rgba(255,255,255,0.12)';
+        g.fillRect(x - 10, h - th - 3, 12, 1); g.fillRect(x + 1, h - th - 8, 8, 1);
+      };
+      pine(110, 54, '#2f6a3a');
+      pine(160, 40, '#3a7a42');
+      pine(255, 60, '#2a6236');
+      pine(345, 46, '#36723e');
       palm(g, 40, h, 52, '#8a6440', '#2f8a4a');
       palm(g, 210, h, 64, '#8a6440', '#2a7a42');
-      palm(g, 300, h, 44, '#8a6440', '#36964f');
     });
   } else if (theme === 'cave') {
     layer(90, 0.15, 170, (g, h) => { // Stalaktiten
@@ -618,14 +651,18 @@ function makeBackground(theme) {
       }
     });
   } else {
-    layer(80, 0.18, 40, (g, h) => { // Formentor-Klippen mit Leuchtturm
+    layer(80, 0.18, 40, (g, h) => { // Klippen am Faro de Capdepera
       ridge(g, h, 78, 60, '#5a3270', true, 0.7);
+      // Faro de Capdepera: heller Turm mit Wärterhaus auf der Klippe
       g.fillStyle = '#5a3270';
-      g.fillRect(250, 12, 6, 18);
-      g.fillStyle = '#f4f0e0'; g.fillRect(251, 12, 4, 14);
-      g.fillStyle = '#c43a3a'; g.fillRect(251, 16, 4, 2); g.fillRect(251, 21, 4, 2);
-      g.fillStyle = '#ffe9a0'; g.fillRect(250, 9, 6, 3);
-      g.fillStyle = '#3a2048'; g.fillRect(250, 8, 6, 1);
+      for (let y = 25; y < h; y++) { const half = 15 + (y - 25) * 1.1 + ((y * 7) % 3); g.fillRect(Math.round(251 - half), y, Math.round(half * 2), 1); }
+      g.fillStyle = '#efe2c8'; g.fillRect(242, 18, 13, 8);          // Wärterhaus
+      g.fillStyle = '#c9b48e'; g.fillRect(242, 18, 13, 1); g.fillRect(244, 21, 2, 3); g.fillRect(250, 21, 2, 3);
+      g.fillStyle = '#f6ecd6'; g.fillRect(255, 6, 5, 20);           // Turm
+      g.fillStyle = '#d6c6a6'; g.fillRect(259, 6, 1, 20);
+      g.fillStyle = '#3a2048'; g.fillRect(254, 5, 7, 1); g.fillRect(255, 1, 5, 1);
+      g.fillStyle = '#ffe9a0'; g.fillRect(255, 2, 5, 3);            // Leuchtfeuer
+      g.fillStyle = 'rgba(255,233,160,0.35)'; g.fillRect(230, 2, 25, 2); g.fillRect(260, 2, 25, 2);
     });
     layer(56, 0.35, 0, (g, h) => { // Meer im Abendlicht
       g.fillStyle = '#5a3a86'; g.fillRect(0, 0, W, h);

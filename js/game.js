@@ -928,7 +928,7 @@
     const bob = Math.round(Math.sin(t * 0.05) * 2);
     drawBigTextC(ctx, 'FROTZ', VW / 2, ty + bob, '#ffd23a', 3, '#7a2a10');
     drawBigTextC(ctx, 'JUMP', VW / 2, ty + 28 + bob, '#ff7a3a', 3, '#5a1a08');
-    drawTextC(ctx, 'EIN MALLORCA-ABENTEUER', VW / 2, ty + 62, '#ffffff', 1, '#1a1030');
+    drawTextC(ctx, 'EIN ABENTEUER IN CALA RATJADA', VW / 2, ty + 62, '#ffffff', 1, '#1a1030');
     // Held in Pose wie am Strand
     const img = SPR.player.idle.r;
     const s = 3;
@@ -969,8 +969,8 @@
         renderWorld(false);
         dim(0.45);
         drawTextC(ctx, 'GESCHAFFT!', VW / 2, VH * 0.2, '#ffd23a', 3, '#7a2a10');
-        drawTextC(ctx, 'FROTZ HAT MALLORCA', VW / 2, VH * 0.2 + 30, '#ffffff', 1);
-        drawTextC(ctx, 'ERFOLGREICH DURCHQUERT.', VW / 2, VH * 0.2 + 40, '#ffffff', 1);
+        drawTextC(ctx, 'FROTZ HAT CALA RATJADA', VW / 2, VH * 0.2 + 30, '#ffffff', 1);
+        drawTextC(ctx, 'ERFOLGREICH ERKUNDET.', VW / 2, VH * 0.2 + 40, '#ffffff', 1);
         drawTextC(ctx, 'ZEIT FÜR EINE SANGRIA!', VW / 2, VH * 0.2 + 54, '#ff9a6a', 1);
         drawBig(SPR.player.jump.r, VW / 2 - 27, VH * 0.2 + 70, 3);
         drawTextC(ctx, 'PUNKTE ' + pad(G.score, 6), VW / 2, VH * 0.2 + 160, '#ffffff', 1);

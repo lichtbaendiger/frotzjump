@@ -1,7 +1,7 @@
 # Frotz Jump 🏝️
 
 Ein kleines Pixel-Jump'n'Run im Stil der klassischen 8-Bit-Plattformer, gemacht fürs Handy im Hochformat.
-Frotz (lange Haare, Bart, Sonnenbrille, gelbes Shirt, Jeansshorts, barfuß) springt quer über Mallorca.
+Frotz (lange rote Haare, Bart, Sonnenbrille, gelbes Shirt, Jeansshorts, barfuß) springt durch Cala Ratjada auf Mallorca.
 
 ## Spielen
 
@@ -22,9 +22,9 @@ Danach läuft das Spiel unter `https://lichtbaendiger.github.io/frotzjump/`. Üb
 
 ## Welten
 
-1. **1-1 Playa de Palma** – Strand, Krabben, Möwen und eine schwimmende Plattform
-2. **1-2 Coves del Drac** – Tropfsteinhöhle mit Lift und engen Gängen
-3. **1-3 Cap de Formentor** – Klippen im Sonnenuntergang mit Leuchtturm
+1. **1-1 Cala Agulla** – Strand mit Pinien, Krabben, Möwen und einer schwimmenden Plattform
+2. **1-2 Coves de Artá** – Tropfsteinhöhle mit Lift und engen Gängen
+3. **1-3 Faro de Capdepera** – Klippen im Sonnenuntergang am Leuchtturm
 
 Gegner: Krabben und Möwen kann man plattspringen. Seeigeln und Quallen weicht man besser aus.
 Fragezeichen-Blöcke enthalten Münzen oder eine **Ensaimada** (gibt ein Herz zurück, max. 3).

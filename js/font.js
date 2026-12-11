@@ -20,7 +20,9 @@ function textWidth(str, s = 1) {
 }
 
 function drawText(g, str, x, y, color = '#fff', s = 1, shadow = '#000') {
-  str = String(str).toUpperCase().replace(/ß/g, 'SS');
+  str = String(str).toUpperCase().replace(/ß/g, 'SS')
+    .replace(/[ÁÀÂ]/g, 'A').replace(/[ÉÈÊ]/g, 'E').replace(/[ÍÌÏ]/g, 'I')
+    .replace(/[ÓÒÔ]/g, 'O').replace(/[ÚÙ]/g, 'U').replace(/Ç/g, 'C').replace(/Ñ/g, 'N');
   x = Math.round(x); y = Math.round(y);
   const pass = (ox, oy, col) => {
     g.fillStyle = col;

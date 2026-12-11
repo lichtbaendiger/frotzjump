@@ -52,9 +52,9 @@ class LevelBuilder {
 
 const LEVELS = [
   {
-    world: '1-1', name: 'Playa de Palma', theme: 'beach', music: 'beach', time: 300,
+    world: '1-1', name: 'Cala Agulla', theme: 'beach', music: 'beach', time: 300,
     build() {
-      const B = new LevelBuilder('Playa de Palma', 'beach', 212);
+      const B = new LevelBuilder('Cala Agulla', 'beach', 212);
       B.deco.push({ type: 'sandtext', x: 1, text: 'MALLORCA' });
       B.ground(0, 46);
       B.set(14, 10, T_QCOIN);
@@ -102,9 +102,9 @@ const LEVELS = [
     }
   },
   {
-    world: '1-2', name: 'Coves del Drac', theme: 'cave', music: 'cave', time: 300,
+    world: '1-2', name: 'Coves de Artá', theme: 'cave', music: 'cave', time: 300,
     build() {
-      const B = new LevelBuilder('Coves del Drac', 'cave', 222);
+      const B = new LevelBuilder('Coves de Artá', 'cave', 222);
       B.fill(6, 196, 0, 1, T_GROUND); // Höhlendecke
       B.ground(0, 30);
       B.row(10, 14, 10, T_BRICK).set(11, 10, T_QCOIN).set(12, 10, T_MULTI).set(13, 10, T_QPOWER);
@@ -152,9 +152,9 @@ const LEVELS = [
     }
   },
   {
-    world: '1-3', name: 'Cap de Formentor', theme: 'sunset', music: 'sunset', time: 300,
+    world: '1-3', name: 'Faro de Capdepera', theme: 'sunset', music: 'sunset', time: 300,
     build() {
-      const B = new LevelBuilder('Cap de Formentor', 'sunset', 232);
+      const B = new LevelBuilder('Faro de Capdepera', 'sunset', 232);
       B.ground(0, 25);
       B.row(12, 16, 10, T_BRICK).set(14, 10, T_QPOWER).set(13, 10, T_QCOIN);
       B.enemy('gull', 22, 8);
