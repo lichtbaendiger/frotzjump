@@ -5,11 +5,9 @@ Frotz (rote Haare mit Pferdeschwanz, Bart, Sonnenbrille, gelbes Shirt, Jeansshor
 
 ## Spielen
 
-Einfach `index.html` im Browser öffnen. Es braucht keinen Build-Schritt und keine Abhängigkeiten.
+👉 **https://lichtbaendiger.github.io/frotzjump/**
 
-Für das Handy am besten über **GitHub Pages** bereitstellen:
-*Settings → Pages → Source: „Deploy from a branch“ → Branch `main` / `(root)`*.
-Danach läuft das Spiel unter `https://lichtbaendiger.github.io/frotzjump/`. Über „Zum Home-Bildschirm hinzufügen“ startet es wie eine App im Vollbild und funktioniert dann auch offline.
+Über „Zum Home-Bildschirm hinzufügen“ startet es wie eine App im Vollbild und funktioniert dann auch offline.
 
 ## Steuerung
 
